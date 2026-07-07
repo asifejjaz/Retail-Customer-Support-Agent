@@ -11,9 +11,13 @@ load_dotenv()
 class Config:
     """Base configuration"""
 
-    # API Configuration
-    OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY")
-    OPENAI_MODEL = "gpt-4o-mini"
+    # LLM Configuration — Google Gemini via its OpenAI-compatible endpoint.
+    # A Gemini key (free tier covers this) drops straight into the OpenAI SDK.
+    LLM_API_KEY = os.environ.get("GEMINI_API_KEY") or os.environ.get("OPENAI_API_KEY")
+    LLM_BASE_URL = os.environ.get(
+        "LLM_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai/"
+    )
+    LLM_MODEL = os.environ.get("LLM_MODEL", "gemini-2.5-flash")
 
     # Database Configuration
     DB_PATH = os.path.join(

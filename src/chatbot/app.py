@@ -25,8 +25,8 @@ load_dotenv()
 # Load configuration
 config = get_config()
 
-# Initialize clients and managers
-client = OpenAI(api_key=config.OPENAI_API_KEY)
+# Initialize clients and managers — Gemini via OpenAI-compatible endpoint
+client = OpenAI(api_key=config.LLM_API_KEY, base_url=config.LLM_BASE_URL)
 
 # Database path
 db_path = os.path.join(config.DB_PATH, config.DB_NAME)
@@ -99,7 +99,7 @@ def main():
 
             try:
                 response = client.chat.completions.create(
-                    model=config.OPENAI_MODEL,
+                    model=config.LLM_MODEL,
                     messages=st.session_state.messages,
                     tools=get_all_tools(),
                     tool_choice="auto",
@@ -156,7 +156,7 @@ def main():
 
                     # Get final response
                     second_response = client.chat.completions.create(
-                        model=config.OPENAI_MODEL,
+                        model=config.LLM_MODEL,
                         messages=st.session_state.messages,
                     )
                     final_content = second_response.choices[0].message.content
